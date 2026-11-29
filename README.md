@@ -25,7 +25,7 @@ author's PhD thesis (University of Melbourne, 2007).
 |---|---|---|
 | [`paper1-genus2-combinatorics/`](paper1-genus2-combinatorics/) | *Delaunay Combinatorics of the Moduli and Teichmüller Space of Closed Genus-Two Riemann Surfaces* | Lean 4 formalization of the classification, automorphism groups and flip orbit; all enumerations of the paper |
 | [`paper2-circle-pattern-systems/`](paper2-circle-pattern-systems/) | *Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension* | Lean 4 formalization of the rank, infeasibility, forced coordinates, dimensions, vertices and facets of the twenty angle systems; independent check of every finite statement of the paper |
-| [`paper5-hyperelliptic-genus-g/`](paper5-hyperelliptic-genus-g/) | *Face-Constraint Independence, a Hall Criterion, and the Combinatorial Immersion C<sub>g−1</sub> → C<sub>g</sub> for Hyperelliptic Surfaces of Arbitrary Genus* | Euler characteristic and rational homology of the cell decomposition of the hyperelliptic locus, genus 2 and 3 |
+| [`paper5-hyperelliptic-genus-g/`](paper5-hyperelliptic-genus-g/) | *Face-Constraint Independence, a Hall Criterion, and the Combinatorial Immersion C<sub>g−1</sub> → C<sub>g</sub> for Hyperelliptic Surfaces of Arbitrary Genus* | Euler characteristic and rational homology of the cell decomposition of the hyperelliptic locus, genus 2 and 3; Lean 4 verification of the counting lemma and the Hall criterion in genus 2 and 3 |
 
 ## Requirements
 
@@ -111,9 +111,21 @@ paper's tables:
 
 ```bash
 cd paper5-hyperelliptic-genus-g
+lean Paper5FiniteChecks.lean                           # about 10 minutes; no output means every theorem checked
 python3 weierstrass_delaunay_check.py 6 --homology    # genus 2: a few seconds
 python3 weierstrass_delaunay_check.py 8 --homology    # genus 3: about 50 minutes
 ```
+
+**`Paper5FiniteChecks.lean`** (Section 15 of the paper) checks, for all 20 genus-2 and 862
+genus-3 dual triangulations (the sphere triangulations with 6 or 8 vertices and no vertex of
+degree one):
+
+- the counting lemma (Lemma 4.2): V<sub>K</sub> − 2χ(K) ≥ 1 for every proper set of triangles,
+  and = n − 4 for all of them — about 3.5 million subcomplexes;
+- the Hall criterion (Theorem 5.1): the strict Hall condition holds exactly for the 10 and 451
+  realizable triangulations, each with a checked positive solution; for each of the other 421 an
+  `omega` theorem, checked by the Lean kernel, shows that no positive solution exists.
+
 
 The argument is the number of cone points, *n* = 2*g* + 2. The script enumerates
 all realizable Delaunay cells of the moduli space of the sphere with *n* cone points
