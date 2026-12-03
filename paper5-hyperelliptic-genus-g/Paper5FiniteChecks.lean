@@ -7,21 +7,21 @@ set_option maxRecDepth 100000
 A. Rodado Amaris, *Face-constraint independence, a Hall criterion, and the combinatorial
 immersion C_{g-1} → C_g for hyperelliptic surfaces of arbitrary genus*.
 
-Checked with Lean 4 (v4.15.0), core library only:  `lean Paper5FiniteChecks.lean`  (about 10 minutes).
+Checked with Lean 4 (v4.15.0), core library only:  `lean Paper5FiniteChecks.lean`  (about 7–10 minutes).
 
 Data.  `maps6` and `maps8` list every triangulation T of the sphere with n = 6 resp. 8
 vertices (loops and multiple edges allowed) with no vertex of degree one, i.e. the duals of
 the trivalent monogon-free sphere graphs G with n faces (genus g = n/2 − 1 = 2, 3).  A map is
 given by its edges (pairs of vertices 0…n−1) and its triangles (bitmasks of their vertices and
-of their three edges).  The lists were produced by the enumeration of Section 14 of the paper (flips from
+of their three edges).  The lists were produced by the enumeration of Section 10 of the paper (flips from
 a bipyramid, canonical codes); their completeness is checked by the Python script, not here.
 
 What is proved, for each of the 20 + 862 maps:
 
-* `top_lemma_6`, `top_lemma_8` — Lemma 4.2: for every nonempty set S of triangles, the
+* `top_lemma_6`, `top_lemma_8` — Lemma 3.2 (counting lemma): for every nonempty set S of triangles, the
   subcomplex K spanned by S satisfies V_K − 2χ(K) ≥ 1 if S is not everything, and
   V_K − 2χ(K) = n − 4 if it is (2^8 − 1 resp. 2^12 − 1 sets per map).
-* `hall_6`, `hall_8` — Theorem 5.1 on these maps: the strict Hall condition
+* `hall_6`, `hall_8` — Theorem 6.2 (strict Hall condition) on these maps: the strict Hall condition
   |N(I)| > |I| for all nonempty independent I holds exactly for the maps marked realizable;
   each of those has an explicit integer solution X ≥ 1 of A X = N·1 (`certificates_*`), and
   for each of the others `nr6_*`, `nr8_*` proves, by `omega` and checked by the kernel, that

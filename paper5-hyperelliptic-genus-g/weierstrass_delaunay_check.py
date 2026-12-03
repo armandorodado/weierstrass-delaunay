@@ -3,9 +3,9 @@
 Computational verification of the Weierstrass--Delaunay cell decomposition
 of the hyperelliptic locus  H_g = M_{0,2g+2}/S_{2g+2}  (genus g >= 2).
 
-Companion code for:  A. Rodado Amaris, "Face-Constraint Independence, a Hall
+Companion code for:  A. J. Rodado Amaris, "Face-Constraint Independence, a Hall
 Criterion, and the Combinatorial Immersion C_{g-1} -> C_g for Hyperelliptic
-Surfaces of Arbitrary Genus", Section "Computational verification".
+Surfaces of Arbitrary Genus", Section 10 (computational verification).
 
 What it does
 ------------
@@ -17,7 +17,7 @@ as a combinatorial map (rotation system on darts) and:
  1. enumerate all triangulations of S^2 with n vertices (loops and multiple
     edges allowed) by flips from a bipyramid -- the flip graph is connected;
  2. keep those T for which the vertex system  A x = 1  has a solution with x > 0
-    (Paper 5, Theorem "realization" + Hall criterion; tested here by an LP);
+    (Paper 5, Theorem 5.9 and Theorem 6.2; tested here by an LP);
  3. descend through all polytope facets: a facet of the closed polytope
     {x >= 0, A x = 1} is  {x_e = 0} for some e;  the set Z of edges forced to
     vanish there is found by an LP, and the facet is the open cell of T \\ Z
@@ -26,7 +26,7 @@ as a combinatorial map (rotation system on darts) and:
     facet lies at infinity of T(0,n).)
  4. dim P(T) = |E| - rank A  (rank A = n, or n-1 when T is bipartite).
  5. Euler characteristic:  chi^orb(M_{0,n}/S_n) = sum_T (-1)^dim / |Aut+(T)|,
-    and chi^orb(H_g) = chi^orb(M_{0,n}/S_n) / 2   (generic stabiliser <J>).
+    and chi^orb(H_g) = chi^orb(M_{0,n}/S_n) / 2   (generic stabiliser <tau>).
     Target:  chi(M_{0,n}) = (-1)^(n-3) (n-3)!,  so  chi^orb = that / n!.
  6. (optional, --homology) rational Borel--Moore homology of the orbit complex:
     cells whose stabiliser reverses the orientation of the cell are dropped
