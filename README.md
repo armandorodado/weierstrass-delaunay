@@ -23,9 +23,9 @@ author's PhD thesis (University of Melbourne, 2007).
 
 | Folder | Paper | What it checks |
 |---|---|---|
-| [`paper1-genus2-combinatorics/`](paper1-genus2-combinatorics/) | *Delaunay Combinatorics of the Moduli and Teichmüller Space of Closed Genus-Two Riemann Surfaces* | Lean 4 formalization of the classification, automorphism groups and flip orbit; all enumerations of the paper |
-| [`paper2-circle-pattern-systems/`](paper2-circle-pattern-systems/) | *Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension* | Lean 4 formalization of the rank, infeasibility, forced coordinates, dimensions, vertices and facets of the twenty angle systems; independent check of every finite statement of the paper |
-| [`paper5-hyperelliptic-genus-g/`](paper5-hyperelliptic-genus-g/) | *Face-Constraint Independence, a Hall Criterion, and the Combinatorial Immersion C<sub>g−1</sub> → C<sub>g</sub> for Hyperelliptic Surfaces of Arbitrary Genus* | Euler characteristic and rational homology of the cell decomposition of the hyperelliptic locus, genus 2 and 3; Lean 4 verification of the counting lemma and the Hall criterion in genus 2 and 3 |
+| [`paper1-genus2-combinatorics/`](paper1-genus2-combinatorics/) | *Delaunay Combinatorics of the Moduli and Teichmüller Space of Closed Genus-Two Riemann Surfaces*, [arXiv:2611.18684](https://arxiv.org/abs/2611.18684) | Lean 4 formalization of the classification, automorphism groups and flip orbit; all enumerations of the paper |
+| [`paper2-circle-pattern-systems/`](paper2-circle-pattern-systems/) | *Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension*, [arXiv:2611.29848](https://arxiv.org/abs/2611.29848) | Lean 4 formalization of the rank, infeasibility, forced coordinates, dimensions, vertices and facets of the twenty angle systems; independent check of every finite statement of the paper |
+| [`paper5-hyperelliptic-genus-g/`](paper5-hyperelliptic-genus-g/) | *Face-Constraint Independence, a Hall Criterion, and the Combinatorial Immersion C<sub>g−1</sub> → C<sub>g</sub> for Hyperelliptic Surfaces of Arbitrary Genus*, [arXiv:2612.02288](https://arxiv.org/abs/2612.02288) | Euler characteristic and rational homology of the cell decomposition of the hyperelliptic locus, genus 2 and 3; Lean 4 verification of the counting lemma and the Hall criterion in genus 2 and 3 |
 
 ## Requirements
 
@@ -116,13 +116,13 @@ python3 weierstrass_delaunay_check.py 6 --homology    # genus 2: a few seconds
 python3 weierstrass_delaunay_check.py 8 --homology    # genus 3: about 50 minutes
 ```
 
-**`Paper5FiniteChecks.lean`** (Section 15 of the paper) checks, for all 20 genus-2 and 862
+**`Paper5FiniteChecks.lean`** (Section 11 of the paper) checks, for all 20 genus-2 and 862
 genus-3 dual triangulations (the sphere triangulations with 6 or 8 vertices and no vertex of
 degree one):
 
-- the counting lemma (Lemma 4.2): V<sub>K</sub> − 2χ(K) ≥ 1 for every proper set of triangles,
+- the counting lemma (Lemma 3.2): V<sub>K</sub> − 2χ(K) ≥ 1 for every proper set of triangles,
   and = n − 4 for all of them — about 3.5 million subcomplexes;
-- the Hall criterion (Theorem 5.1): the strict Hall condition holds exactly for the 10 and 451
+- the Hall criterion (Theorem 6.2): the strict Hall condition holds exactly for the 10 and 451
   realizable triangulations, each with a checked positive solution; for each of the other 421 an
   `omega` theorem, checked by the Lean kernel, shows that no positive solution exists.
 
@@ -155,8 +155,9 @@ If you use this code, please cite the corresponding paper:
   author  = {Rodado Amaris, Armando},
   title   = {Delaunay Combinatorics of the Moduli and {T}eichm{\"u}ller Space
              of Closed Genus-Two {R}iemann Surfaces},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2611.18684},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2611.18684}
 }
 ```
 
@@ -167,8 +168,22 @@ For Paper 2:
   author  = {Rodado Amaris, Armando},
   title   = {Circle-Pattern Linear Systems for the Twenty Trivalent {D}elaunay Types
              of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension},
+  journal = {arXiv preprint arXiv:2611.29848},
   year    = {2026},
-  note    = {Preprint}
+  doi     = {10.48550/arXiv.2611.29848}
+}
+```
+
+For Paper 5:
+
+```bibtex
+@article{RodadoAmaris-hyperelliptic-genus-g,
+  author  = {Rodado Amaris, Armando},
+  title   = {Face-Constraint Independence, a {H}all Criterion, and the Combinatorial
+             Immersion {$C_{g-1}\to C_g$} for Hyperelliptic Surfaces of Arbitrary Genus},
+  journal = {arXiv preprint arXiv:2612.02288},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.02288}
 }
 ```
 
