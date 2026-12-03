@@ -25,6 +25,7 @@ author's PhD thesis (University of Melbourne, 2007).
 |---|---|---|
 | [`paper1-genus2-combinatorics/`](paper1-genus2-combinatorics/) | *Delaunay Combinatorics of the Moduli and Teichmüller Space of Closed Genus-Two Riemann Surfaces*, [arXiv:2611.18684](https://arxiv.org/abs/2611.18684) | Lean 4 formalization of the classification, automorphism groups and flip orbit; all enumerations of the paper |
 | [`paper2-circle-pattern-systems/`](paper2-circle-pattern-systems/) | *Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension*, [arXiv:2611.29848](https://arxiv.org/abs/2611.29848) | Lean 4 formalization of the rank, infeasibility, forced coordinates, dimensions, vertices and facets of the twenty angle systems; independent check of every finite statement of the paper |
+| [`paper4-higher-genus/`](paper4-higher-genus/) | *Hyperelliptic Loci in Higher Genus: A General Theory, the Genus-Three Case, and Two Platonic Exceptions* (arXiv number to be added) | Bipyramid vertex counts, closed-form realizations, census of all simple triangulations with up to 12 vertices (Hall condition and odd-cycle patterns), Whitehead moves and genus reduction; Lean 4 verification of the finite instances |
 | [`paper5-hyperelliptic-genus-g/`](paper5-hyperelliptic-genus-g/) | *Face-Constraint Independence, a Hall Criterion, and the Combinatorial Immersion C<sub>g−1</sub> → C<sub>g</sub> for Hyperelliptic Surfaces of Arbitrary Genus*, [arXiv:2612.02288](https://arxiv.org/abs/2612.02288) | Euler characteristic and rational homology of the cell decomposition of the hyperelliptic locus, genus 2 and 3; Lean 4 verification of the counting lemma and the Hall criterion in genus 2 and 3 |
 
 ## Requirements
@@ -107,6 +108,44 @@ paper's tables:
 | facet orbits under the automorphism groups | 52, paired into 26 walls |
 | free unfolding from the cube | 1, 12, 108, 828, 6012, …; growth rate 7.0928 |
 
+## Paper 4: higher genus
+
+```bash
+cd paper4-higher-genus
+lean Paper4Checks.lean                 # about 45 s; no output means every theorem checked
+python3 paper4_verification.py --quick # about 10 s (up to 10 vertices)
+python3 paper4_verification.py         # about 5 min; ends with "ALL 98 CHECKS PASSED"
+python3 paper4_verification.py --maps ../paper5-hyperelliptic-genus-g/Paper5FiniteChecks.lean
+                                       # also checks the genus-2/3 multigraph census
+```
+
+For a triangulation T of the sphere with 2*g*+2 vertices, the polytope is
+P̄(T) = {x ≥ 0 : A x = 1}, the fractional perfect matching polytope of T; its vertices are
+the spanning subgraphs whose components are single edges and odd cycles.
+
+**`Paper4Checks.lean`** (Section 10 of the paper) proves:
+
+- for every g ≥ 2, (g+1) ∣ 6g iff g ∈ {2, 5}: vertex-regular triangulations exist only in
+  genus 2 and 5 (Theorem 3.1);
+- the closed-form identities cosh ℓ = 1+√2 (octahedron), 2+√5 (icosahedron), and
+  cosh ℓ₁ = 2+√3, cosh ℓ₂ = 1+√3 (hexagonal bipyramid), in ℤ[√d];
+- the 2g-gonal bipyramid has g²(g²+5)/3 vertices with the counts of Theorem 4.4 (g ≤ 8), and
+  the rim-flip counts of Theorem 7.2 (g ≤ 7);
+- for all 14 and 233 simple triangulations with 8 and 10 vertices: strict Hall ⇔ some vertex
+  has h = n ⇔ every h ∈ {0, 6, …, n} occurs; non-realizable ones have only perfect matchings;
+  every one has a perfect matching (Theorem 5.5); the reduction-lifting instances of Theorem 8.5.
+
+**`paper4_verification.py`** (Section 9) checks:
+
+| Check | Value |
+|---|---|
+| simple triangulations with 6–12 vertices | 2, 5, 14, 50, 233, 1249, 7595 |
+| realizable / not, *g* = 2, 3, 4, 5 | 2/0, 13/1, 230/3, 7550/45 |
+| realizable ⇔ every odd-cycle pattern occurs | all 7844 with an even number of vertices |
+| bipyramid vertices, *g* = 2…8 | 12, 42, 112, 250, 492, 882, 1472 = g²(g²+5)/3 |
+| icosahedron | 2265 vertices, 10 partitions into four faces |
+| reduction: T_red realizable ⇒ T realizable | every reducible edge, up to 12 vertices |
+
 ## Paper 5: the hyperelliptic locus in genus *g*
 
 ```bash
@@ -184,6 +223,18 @@ For Paper 5:
   journal = {arXiv preprint arXiv:2612.02288},
   year    = {2026},
   doi     = {10.48550/arXiv.2612.02288}
+}
+```
+
+For Paper 4 (update the arXiv number once it is posted):
+
+```bibtex
+@article{RodadoAmaris-higher-genus,
+  author  = {Rodado Amaris, Armando},
+  title   = {Hyperelliptic Loci in Higher Genus: A General Theory, the Genus-Three
+             Case, and Two {P}latonic Exceptions},
+  journal = {arXiv preprint},
+  year    = {2026}
 }
 ```
 
