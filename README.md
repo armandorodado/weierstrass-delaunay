@@ -25,7 +25,7 @@ author's PhD thesis (University of Melbourne, 2007).
 |---|---|---|
 | [`paper1-genus2-combinatorics/`](paper1-genus2-combinatorics/) | *Delaunay Combinatorics of the Moduli and Teichmüller Space of Closed Genus-Two Riemann Surfaces*, [arXiv:2611.18684](https://arxiv.org/abs/2611.18684) | Lean 4 formalization of the classification, automorphism groups and flip orbit; all enumerations of the paper |
 | [`paper2-circle-pattern-systems/`](paper2-circle-pattern-systems/) | *Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension*, [arXiv:2611.29848](https://arxiv.org/abs/2611.29848) | Lean 4 formalization of the rank, infeasibility, forced coordinates, dimensions, vertices and facets of the twenty angle systems; independent check of every finite statement of the paper |
-| [`paper4-higher-genus/`](paper4-higher-genus/) | *Hyperelliptic Loci in Higher Genus: A General Theory, the Genus-Three Case, and Two Platonic Exceptions* (arXiv number to be added) | Bipyramid vertex counts, closed-form realizations, census of all simple triangulations with up to 12 vertices (Hall condition and odd-cycle patterns), Whitehead moves and genus reduction; Lean 4 verification of the finite instances |
+| [`paper4-higher-genus/`](paper4-higher-genus/) | *Hyperelliptic Loci in Higher Genus: A General Theory, the Genus-Three Case, and Two Platonic Exceptions* ([arXiv:2612.06466](https://arxiv.org/abs/2612.06466)) | Bipyramid vertex counts, closed-form realizations, census of all simple triangulations with up to 12 vertices (Hall condition and odd-cycle patterns), Whitehead moves and genus reduction; Lean 4 verification of the finite instances |
 | [`paper5-hyperelliptic-genus-g/`](paper5-hyperelliptic-genus-g/) | *Face-Constraint Independence, a Hall Criterion, and the Combinatorial Immersion C<sub>g−1</sub> → C<sub>g</sub> for Hyperelliptic Surfaces of Arbitrary Genus*, [arXiv:2612.02288](https://arxiv.org/abs/2612.02288) | Euler characteristic and rational homology of the cell decomposition of the hyperelliptic locus, genus 2 and 3; Lean 4 verification of the counting lemma and the Hall criterion in genus 2 and 3 |
 
 ## Requirements
@@ -226,15 +226,16 @@ For Paper 5:
 }
 ```
 
-For Paper 4 (update the arXiv number once it is posted):
+For Paper 4:
 
 ```bibtex
 @article{RodadoAmaris-higher-genus,
   author  = {Rodado Amaris, Armando},
   title   = {Hyperelliptic Loci in Higher Genus: A General Theory, the Genus-Three
              Case, and Two {P}latonic Exceptions},
-  journal = {arXiv preprint},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.06466},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.06466}
 }
 ```
 
