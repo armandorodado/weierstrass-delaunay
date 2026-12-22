@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/claude/cap/delaunay_hp.py", line 96, in <module>
+    r = run(ts, n, d1f); d1f = float(Dec(r['d1'][0])); print(json.dumps(r), flush=True)
+  File "/home/claude/cap/delaunay_hp.py", line 86, in run
+    fc = delaunay_cert(float(t_str), n, float(x))
+  File "/home/claude/cap/run_point.py", line 72, in delaunay_cert
+    lo, hi = bracket(tb, n, d1f)
+             ~~~~~~~^^^^^^^^^^^^
+  File "/home/claude/cap/delaunay_point.py", line 19, in bracket
+    raise RuntimeError("no bracket")
+RuntimeError: no bracket

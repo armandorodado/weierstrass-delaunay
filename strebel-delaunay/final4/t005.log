@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/claude/cap/delaunay_hp.py", line 122, in <module>
+    r = run(ts, n, d1f); d1f = float(Dec(r['d1'][0])); print(json.dumps(r), flush=True)
+  File "/home/claude/cap/delaunay_hp.py", line 103, in run
+    lo, hi = bracket_hp(t, n, x)
+             ~~~~~~~~~~^^^^^^^^^
+  File "/home/claude/cap/delaunay_hp.py", line 38, in bracket_hp
+    raise RuntimeError("no bracket")
+RuntimeError: no bracket

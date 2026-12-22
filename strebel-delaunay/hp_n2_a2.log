@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/claude/cap/delaunay_hp.py", line 98, in <module>
+    r = run(ts, n, d1f); d1f = float(Dec(r['d1'][0])); print(json.dumps(r), flush=True)
+  File "/home/claude/cap/delaunay_hp.py", line 88, in run
+    fc = delaunay_cert(float(t_str), n, float(x), interval=(flo, fhi))
+  File "/home/claude/cap/run_point.py", line 74, in delaunay_cert
+    g = orientation(tb, n, d1)
+  File "/home/claude/cap/run_point.py", line 66, in orientation
+    uP0, P0 = inside_fp(Na); uO3, _ = inside_fp(r)
+              ~~~~~~~~~^^^^
+  File "/home/claude/cap/run_point.py", line 61, in inside_fp
+    for f in fixed_points(X):
+             ~~~~~~~~~~~~^^^
+  File "/home/claude/cap/geom_cert.py", line 15, in fixed_points
+    s = bsqrt(disc)
+  File "/home/claude/cap/ball.py", line 108, in bsqrt
+    raise ValueError("sqrt: ball reaches 0")
+ValueError: sqrt: ball reaches 0
