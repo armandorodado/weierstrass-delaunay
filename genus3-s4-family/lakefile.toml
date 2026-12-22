@@ -1,0 +1,10 @@
+name = "StageA"
+defaultTargets = ["StageA"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d945487e727d81451a4d705f63bb24b21da116ac"
+
+[[lean_lib]]
+name = "StageA"

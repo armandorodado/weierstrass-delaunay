@@ -27,6 +27,7 @@ author's PhD thesis (University of Melbourne, 2007).
 | [`paper2-circle-pattern-systems/`](paper2-circle-pattern-systems/) | *Circle-Pattern Linear Systems for the Twenty Trivalent Delaunay Types of a Genus-Two Surface: Rank, Feasibility and Polytope Dimension*, [arXiv:2611.29848](https://arxiv.org/abs/2611.29848) | Lean 4 formalization of the rank, infeasibility, forced coordinates, dimensions, vertices and facets of the twenty angle systems; independent check of every finite statement of the paper |
 | [`paper4-higher-genus/`](paper4-higher-genus/) | *Hyperelliptic Loci in Higher Genus: A General Theory, the Genus-Three Case, and Two Platonic Exceptions* (arXiv number to be added) | Bipyramid vertex counts, closed-form realizations, census of all simple triangulations with up to 12 vertices (Hall condition and odd-cycle patterns), Whitehead moves and genus reduction; Lean 4 verification of the finite instances |
 | [`paper5-hyperelliptic-genus-g/`](paper5-hyperelliptic-genus-g/) | *Face-Constraint Independence, a Hall Criterion, and the Combinatorial Immersion C<sub>g−1</sub> → C<sub>g</sub> for Hyperelliptic Surfaces of Arbitrary Genus*, [arXiv:2612.02288](https://arxiv.org/abs/2612.02288) | Euler characteristic and rational homology of the cell decomposition of the hyperelliptic locus, genus 2 and 3; Lean 4 verification of the counting lemma and the Hall criterion in genus 2 and 3 |
+| [`genus3-s4-family/`](genus3-s4-family/) | *Weierstrass–Delaunay Decompositions in Genus Three: Triangle-Group Quartics and the S<sub>4</sub> Family* (in preparation) | Lean 4 + Mathlib formalization of the exact parts: singular members and flexes of the S<sub>4</sub> quartics, the Hessian identity, the cone values and the identification with the (2,2,2,3) orbifold, special values, and the logical skeleton of the computer-assisted proof |
 
 ## Requirements
 
@@ -38,6 +39,8 @@ author's PhD thesis (University of Melbourne, 2007).
 
 - For the formal proofs: [Lean 4](https://lean-lang.org), version 4.15.0 (core library only, no Mathlib).
   With [elan](https://github.com/leanprover/elan) installed, the `lean-toolchain` file selects the right version automatically.
+  Exception: `genus3-s4-family/` is a Lake project that uses Mathlib (Lean 4.38.0-rc2, pinned in its
+  `lean-toolchain` and `lakefile.toml`).
 
 ## Paper 1: genus two
 
@@ -184,6 +187,31 @@ checks two invariants:
 
 The complete genus-3 output is in [`output_genus3.txt`](paper5-hyperelliptic-genus-g/output_genus3.txt).
 The script exits with a non-zero status if any check fails.
+
+## Genus three: the S<sub>4</sub> family
+
+```bash
+cd genus3-s4-family
+lake exe cache get    # download the Mathlib binaries
+lake build            # builds StageA; no errors means every theorem checked
+```
+
+The project proves 52 theorems, none with `sorry`; `#print axioms` shows only the standard
+axioms `propext`, `Classical.choice` and `Quot.sound`. Among them:
+
+- `F_λ = x⁴+y⁴+z⁴+λ(x²y²+y²z²+z²x²)` is singular exactly for λ ∈ {−2, −1, 2} (over any field
+  of characteristic ≠ 2);
+- the Hessian identity `Hess F_λ = 72(λ+2)(3(λ−2)²x²y²z² + λs₂³) − 24λ(λ+6)s₂F_λ`, so the
+  flexes are the points with `x²y²z² = w(λ)s₂³`, `w(λ) = −λ/(3(λ−2)²)`;
+- the cone values of the quotient `X_λ/S₄`: the discriminant `16(λ−2)³(λ+1)³`, the weight-2
+  members λ = 0, 3, and `A(0) = v₁(λ) = −(2λ+5)√((2−λ)/(λ+1)³)`, with `v₁` strictly increasing;
+- the special parameters t(0), t(1/2), t(1), and `cosh ℓ₈ = 1+√2`;
+- the logical steps of the interval certificate (band lemma via the intermediate value
+  theorem, propagation of orbit identities, chaining of boxes).
+
+The interval computations themselves, the hyperbolic geometry and uniformization are not
+formalized; [`genus3-s4-family/README.md`](genus3-s4-family/README.md) lists each statement
+with its Lean name and the exact scope.
 
 ## Citing
 
