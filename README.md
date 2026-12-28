@@ -205,9 +205,9 @@ lake build            # builds StageA; no errors means every theorem checked
 **`certificate/`** proves Theorem 6.2 of the paper: the Weierstrass–Delaunay decomposition of
 `X_λ` has 24 triangles and 8 cyclic hexagons for every λ ∈ [−0.969, −0.0096], and 8 equilateral
 triangles and 24 cyclic quadrilaterals for every λ ∈ [0.0066, 1.937]. It covers the parameter
-interval by 227 boxes of Taylor models in Arb ball arithmetic, chained from certified grid points
-of the Strebel–Delaunay paper (`strebel-delaunay/`); `run_chains.sh` regenerates all logs
-(about 3–4 CPU-hours). `numerics/` holds the exploratory floating-point scripts (not part of
+interval by 214 boxes of Taylor models in Arb ball arithmetic, chained from certified grid points
+of the Strebel–Delaunay paper (`strebel-delaunay/`); `certificate/run_all.sh` regenerates all logs
+(about 3.7 CPU-hours). `numerics/` holds the exploratory floating-point scripts (not part of
 any proof).
 
 **`StageA/`** (Lean 4 + Mathlib) proves 52 theorems, none with `sorry`; `#print axioms` shows only the standard
