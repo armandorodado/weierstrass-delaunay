@@ -195,7 +195,7 @@ class TMEquation(ArbEquation):
                 acc = TMA.of(0)
                 for j in range(n):
                     acc = acc + half[j] * r0[n - 1 - j]
-                r0.append(acc * (1.0 / (n * (n + 1))))
+                r0.append(acc * (acb(1) / (n * (n + 1))))      # Arb enclosure of 1/(n(n+1))
             cols.append(r0)
         Sb = self.Sbound(v0, rho)
         tailZ = math.sqrt(2) * math.exp(1 + rho * rho * Sb / 2) * RF * q ** (K + 1) / (1 - q) * RF

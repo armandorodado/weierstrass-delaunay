@@ -67,7 +67,7 @@ class Equation:
         coeffs = [[row[:] for row in Y]]   # Y_0
         for n in range(K):
             # row0_{n+1} = row1_n/(n+1); row1_{n+1} = sum_j (-S_j/2) row0_{n-j} /(n+1)
-            inv = 1.0 / (n + 1)
+            inv = Ball(1) / Ball(n + 1)          # enclosure of 1/(n+1) (not the rounded double)
             Yn = coeffs[n]
             r0 = [Yn[1][c] * inv for c in range(2)]
             r1 = []
@@ -91,7 +91,7 @@ class Equation:
                     acc = coeffs[K][i][c]
                     for n in range(K - 1, -1, -1):
                         acc = acc * tau + coeffs[n][i][c]
-                    out[i][c] = Ball(acc.m, acc.r + tails[i][c])
+                    out[i][c] = Ball(acc, tails[i][c])   # keep the 34-digit midpoint
             return out
         Ynew = horner(hb)
         if disc:

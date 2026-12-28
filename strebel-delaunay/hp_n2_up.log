@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "/home/claude/cap/delaunay_hp.py", line 95, in <module>
-    r = run(ts, n, d1f); d1f = float(Dec(r['d1'][0])); print(json.dumps(r), flush=True)
-  File "/home/claude/cap/delaunay_hp.py", line 80, in run
-    x = refine_root(t, n, d1f)
-  File "/home/claude/cap/delaunay_hp.py", line 24, in refine_root
-    x2 = x1 - f1 * (x1 - x0) / (f1 - f0)
-              ~~~~~~~~~~~~~~~^~~~~~~~~~~
-decimal.DivisionByZero: [<class 'decimal.DivisionByZero'>]

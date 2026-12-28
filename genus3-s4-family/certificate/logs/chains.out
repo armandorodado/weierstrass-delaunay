@@ -1,0 +1,8 @@
+{"start": "0.5155", "end": 0.4, "d1_source": "/home/claude/wd-code/strebel-delaunay/final3/lane1.log", "result": [true, 0.4]}
+{"start": "0.5191", "end": 0.6, "d1_source": "/home/claude/wd-code/strebel-delaunay/final3/lane2.log", "result": [true, 0.6]}
+{"start": "0.4", "end": 0.2, "d1_source": "/home/claude/wd-code/strebel-delaunay/final2/lane1.jl", "result": [true, 0.2]}
+{"start": "0.65", "end": 0.93, "d1_source": "/home/claude/wd-code/strebel-delaunay/final2/recert2.jsonl", "result": [true, 0.93]}
+{"start": "0.6", "end": 0.65, "d1_source": "/home/claude/wd-code/strebel-delaunay/final2/recert2.jsonl", "result": [true, 0.65]}
+{"start": "0.2", "end": 0.15, "d1_source": "/home/claude/wd-code/strebel-delaunay/final2/lane1.jl", "result": [true, 0.15]}
+{"start": "0.15", "end": 0.12, "d1_source": "/home/claude/wd-code/strebel-delaunay/final2/lane1.jl", "result": [true, 0.12]}
+{"start": "0.1", "end": 0.12, "d1_source": "/home/claude/wd-code/strebel-delaunay/small/t01_hp.jsonl", "result": [true, 0.12]}

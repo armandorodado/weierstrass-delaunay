@@ -120,6 +120,12 @@ if __name__ == '__main__':
             tmax = r['t2']
         elif R is not None: break
     print('L', L, 'R', R, 'tmax', tmax)
+    # direction of monotonicity (Prop. monotone): along the grid, ell strictly increasing and
+    # a_Del, a_Str strictly decreasing, as strict inequalities between enclosures
+    mono = dict(ell_incr=all(ell_of(TR[u])[1] < ell_of(TR[v])[0] for u, v in zip(ts[:-1], ts[1:])),
+                aDel_decr=all(G[u]['a'][0] > G[v]['a'][1] for u, v in zip(ts[:-1], ts[1:])),
+                aStr_decr=all(SA[round(u, 6)][0] > SA[round(v, 6)][1] for u, v in zip(ts[:-1], ts[1:])))
+    print('monotone', mono)
     for r in rows: print(r['t1'], r['t2'], r['side'], r['del_oct'], r['cmp'])
     # Strebel octahedral on the needed intervals
     need = [r for r in rows if (r['side'] == 'L' and r['t2'] <= L) or (r['side'] == 'R' and R is not None and r['t1'] >= R and r['t2'] <= tmax)]
@@ -128,5 +134,5 @@ if __name__ == '__main__':
         print('strebel oct', r['t1'], r['t2'], len(r['str_boxes']), flush=True)
     # small-t: Delaunay octahedral for t <= 0.05 (psi_b < pi/2 for ell <= ell(0.15))
     small = dict(psi_b_max=psi_b_max(ell_of(TR[0.15])[1]))
-    json.dump(dict(rows=rows, L=L, R=R, tmax=tmax, small=small), open('final4/intervals.json', 'w'), indent=1)
+    json.dump(dict(rows=rows, L=L, R=R, tmax=tmax, small=small, monotone=mono), open('final4/intervals.json', 'w'), indent=1)
     print('small', small)

@@ -42,10 +42,10 @@ class Ball:
     def sup(self): return (self.absm() + self.r) * RF + 1e-300
     def inf(self): return max(0.0, (self.absm() - self.r) / RF - 1e-300)
     def re(self):
-        e = self.r * RF + 1e-300 + 1e-16 * abs(float(self.x))
+        e = self.r * RF + 1e-300 + 2.3e-16 * abs(float(self.x))
         return (float(self.x) - e, float(self.x) + e)
     def im(self):
-        e = self.r * RF + 1e-300 + 1e-16 * abs(float(self.y))
+        e = self.r * RF + 1e-300 + 2.3e-16 * abs(float(self.y))
         return (float(self.y) - e, float(self.y) + e)
     def contains0(self): return self.absm() <= self.r * RF
 

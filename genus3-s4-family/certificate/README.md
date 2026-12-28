@@ -28,18 +28,21 @@ python3 check_logs.py --rerun 3       # also re-certify 3 random boxes from scra
 | `certpoint.py` | the pointwise certificate at the 44 grid points of Paper 6 |
 | `g3delaunay.py` | floating-point Delaunay pipeline (combinatorics at the box centre; guesses only) |
 | `check_logs.py` | log checker and spot re-certification |
-| `run_chains.sh` | re-runs all eight chains from scratch (about 3–4 CPU-hours) |
+| `run_all.sh` | regenerates the 44 pointwise certificates and all eight chains, two workers in parallel (about 3.7 CPU-hours; logs in `new_logs/`; `run_all.sh chains` skips the pointwise part) |
 | `logs/chain*.jl` | one JSON line per box attempt (`certified`, ψ enclosures, corner sum, bands of `λ` and `d₁`) |
 | `logs/certAll*.jl` | the pointwise certificates at the 44 grid points |
 
 ## What a box certificate proves
 
-For `t ∈ [t_a, t_b]`, all quantities are Taylor models of order 10 (16 for `t < 0.3`) in `t − t_c`:
+For `t ∈ [t_a, t_b]`, all quantities are Taylor models of order 10 in `t − t_c` (16 for `t < 0.3`,
+and 16 for a box that fails at order 10):
 
 1. `λ(t) ∈ λ_p(t) ± ε_λ`, from `v₁(λ_p ∓ ε_λ) − (t³ − t⁻³)` having signs `∓` on the box;
 2. `d₁(t) ∈ d_p(t) ± ε_d`, from `G = Im tr(ab)` having constant opposite signs on the two curves
    `d_p ± ε_d`, and the junction with the previous box (or a grid point of Paper 6);
-3. with these models: the frame of Paper 6, the star of a flex `w̃`, all cosh-distances, the
+3. with these models: the frame of Paper 6 (computed after a constant preconditioning by the
+   floating-point frame at `t_c`, which keeps it well conditioned where the invariant circle in the
+   basis at `v = 0` passes near infinity, around `λ = 1/2`), the star of a flex `w̃`, all cosh-distances, the
    five Delaunay angles `ψ_e > 0`, and a corner sum containing `2π`;
 4. at the centre `t_c` only: the pairing edge and the reflection identities that make the
    quadrilaterals and hexagons cyclic.
@@ -49,10 +52,13 @@ chaining) is formalized in Lean in [`../StageA/CertLogic.lean`](../StageA/CertLo
 
 ## Provenance of the logs
 
-The logs were produced during development by successive versions of these scripts (all with the
-same certificate conditions; later versions only widened the boxes that could be certified).
-`check_logs.py --rerun k` re-certifies logged boxes with the present code; `run_chains.sh`
-regenerates all logs.
+All logs were regenerated on 29 December 2026 by `run_all.sh` with the present code, from the
+corrected certificates of Paper 6 (second independent review). Changes in this regeneration:
+`arbheun.py` encloses `1/(n(n+1))` in Arb; a grid point of Paper 6 is used only if its
+uniformization is certified; the frame is preconditioned (see 3 above); a box that fails at
+Taylor-model order 10 is retried at order 16 before it is halved. The earlier logs, produced by
+development versions, did not all reproduce with the published scripts (the chain on
+[0.6, 0.65] failed near `λ = 1/2`), which is why they were replaced.
 
 ## Trusted primitives
 

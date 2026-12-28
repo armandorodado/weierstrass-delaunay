@@ -223,22 +223,35 @@ def frame_tm(Ns):
     V = [[one, -c], [-(c.conj()), one]]
     return mmul(V, U)
 
-def certify_box(ta, tb, prevI, dguess, verbose=False, side=-1):
+def frame_pre(Ns):
+    """The same normalisation, computed after a constant preconditioning C (exact float entries, the
+    floating-point frame at the centre): Tb = frame_tm(C N C^-1) C.  Tb is the same Moebius map up to
+    rounding, but frame_tm is evaluated near the identity, where it is well conditioned (the invariant
+    circle in the basis at v = 0 passes close to infinity near lambda = 1/2).  The fixed point of a is
+    moved to 0.25 rather than 0, so that neither fixed point is at infinity."""
+    C0 = frame(Ns)        # unit circle invariant, fixed point of a at 0 (and infinity): move it to 0.25
+    C = [[acb(complex(x)) for x in row] for row in
+         (np.array([[1, 0.25], [0.25, 1]]) @ np.array([[complex(float(x.real.mid()), float(x.imag.mid())) for x in row] for row in C0]))]
+    Ci = minv(C)
+    Ns2 = [mmul(mmul(C, N), Ci) for N in Ns]
+    return mmul(frame_tm(Ns2), C)
+
+def certify_box(ta, tb, prevI, dguess, verbose=False, side=-1, order=None):
     T0 = time.time()
     r = (tb - ta) / 2; tc = (ta + tb) / 2
     global K_TAYLOR, ORDER
     K_TAYLOR = 30 if tc < 0.3 else 20       # long loops around v1 = t^3 - t^-3 for small t
-    ORDER = 16 if tc < 0.3 else 10
+    ORDER = order if order else (16 if tc < 0.3 else 10)   # Taylor-model order in t - tc
     tmarb.setup(r * (1 + 1e-12), ORDER)
     t = TMA.param(tc)
     lam, eps_l = lam_model(t, tc, r)
     dM, dinfo, nextI, dpoly = d_model(t, tc, r, prevI, dguess, side)
-    out = dict(t=[ta, tb], eps_lam=eps_l, lam=lohi(lam), d=lohi(dM), **dinfo)
+    out = dict(t=[ta, tb], order=ORDER, eps_lam=eps_l, lam=lohi(lam), d=lohi(dM), **dinfo)
     if verbose: print('bands', time.time() - T0, flush=True)
     E, v1 = AH.make_eq_tm(t, dM, K=K_TAYLOR, frac=FRAC)
     Ms = AH.monodromy(E, v1.m)
     Ns = [[[M[1][1], M[0][1]], [M[1][0], M[0][0]]] for M in Ms]
-    Tb = frame_tm(Ns); Ti = minv(Tb)
+    Tb = frame_pre(Ns); Ti = minv(Tb)
     gens = [mmul(mmul(Tb, Nn), Ti) for Nn in Ns]
     wp = wprime(lam); wpm = wp.m.real
     path = [0.0, complex(wpm / 2, 1.0), wpm] if wpm < v1.m.real else [0.0, wpm]
@@ -297,7 +310,7 @@ def centre_check(tp, lam_c, d_c, Tb, Ti, path, wpm):
     Ep, v1p = AH.make_eq_tm(tp, d_c, K=K_TAYLOR, frac=FRAC)
     Mp = AH.monodromy(Ep, v1p.m)
     Np = [[[M[1][1], M[0][1]], [M[1][0], M[0][0]]] for M in Mp]
-    Tb = frame_tm(Np); Ti = minv(Tb)
+    Tb = frame_pre(Np); Ti = minv(Tb)
     gp = [mmul(mmul(Tb, Nn), Ti) for Nn in Np]
     wpp = wprime(lam_c)
     Yp = Ep.transport(AH.ident(), path)
@@ -419,15 +432,18 @@ def chain(t_start, t_end, I0, kappa=0.1, wmax=0.02, log=None, budget=None, guess
             tn = t - side * w
             if (t_end - tn) * (-side) < 0.3 * w: tn = t_end
             ta, tb = (t, tn) if side == -1 else (tn, t)
-            try:
-                g = guess if not isinstance(guess, TMA) else shift_poly(guess, -side * (abs(tn - t) / 2 + w_prev / 2))
-                o, nI, dp = certify_box(ta, tb, prevI, g, side=side)
-                ok = o['certified']
-                o['nextI'] = nI; o['dp'] = [float(x.real.mid()) for x in dp.p.coeffs()]; o['center'] = (ta + tb) / 2
-            except Exception as e:
-                o = dict(t=[ta, tb], certified=False, error=repr(e)[:200]); ok = False
-            o['k'] = k; o['attempt'] = attempt
-            if log: print(json.dumps(o), file=log, flush=True)
+            # order 10 (16 for t < 0.3) first; on failure the same box again with order 16
+            for order in ((None,) if (ta + tb) / 2 < 0.3 else (None, 16)):
+                try:
+                    g = guess if not isinstance(guess, TMA) else shift_poly(guess, -side * (abs(tn - t) / 2 + w_prev / 2))
+                    o, nI, dp = certify_box(ta, tb, prevI, g, side=side, order=order)
+                    ok = o['certified']
+                    o['nextI'] = nI; o['dp'] = [float(x.real.mid()) for x in dp.p.coeffs()]; o['center'] = (ta + tb) / 2
+                except Exception as e:
+                    o = dict(t=[ta, tb], order=order, certified=False, error=repr(e)[:200]); ok = False
+                o['k'] = k; o['attempt'] = attempt
+                if log: print(json.dumps(o), file=log, flush=True)
+                if ok: break
             if ok: break
             w /= 2; keff /= 1.5
         if not ok: return False, t

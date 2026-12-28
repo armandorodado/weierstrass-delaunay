@@ -38,7 +38,7 @@ def box(ta, tb):
     pad = 1e-9 + 1e-3 * abs(db - da)
     dlo, dhi = min(da, db) - pad, max(da, db) + pad
     g1, g2 = Gpoint(ta, dlo), Gpoint(tb, dhi)
-    o['G_corner'] = (g1, g2)
+    o['G_corner'] = (g1, g2); o['d_box'] = (dlo, dhi)
     tB = Ball((ta + tb) / 2, (tb - ta) / 2 * (1 + 1e-12) + 1e-16)
     DB = Ball((dlo + dhi) / 2, (dhi - dlo) / 2 * (1 + 1e-12))
     E = TJEquation(tB, DB, 0.004, 0.05)

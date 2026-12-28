@@ -45,7 +45,7 @@ class JEquation(Equation):
         half = [c * (-0.5) for c in Sc]
         coeffs = [[row[:] for row in Y]]
         for n in range(K):
-            inv = 1.0 / (n + 1); Yn = coeffs[n]
+            inv = Ball(1) / Ball(n + 1); Yn = coeffs[n]
             r0 = [Yn[1][c] * inv for c in range(2)]
             r1 = []
             for c in range(2):

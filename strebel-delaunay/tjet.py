@@ -72,7 +72,9 @@ def G_value(tb, d):
 
 # ---- scaled transport: Z = D(v) Y D(v0)^{-1}, D = diag(1, sigma(v)), sigma = 0.5/dist(v); at the
 # base point the scaling is the same for every loop, so traces of products are unchanged.
-def _sig(eq, v): return 0.5 / max(eq.dist(v), 1e-300)
+def _sig(eq, v):
+    # a power of two near 1/(2 dist): the scalings 1/s and s'/s below are then exact
+    return 2.0 ** round(math.log2(0.5 / max(eq.dist(v), 1e-300)))
 
 def scaled_transport(eq, path, frac=0.12):
     from ode import ident

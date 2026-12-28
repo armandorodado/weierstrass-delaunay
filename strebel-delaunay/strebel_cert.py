@@ -16,7 +16,7 @@ NG = 16
 def legendre(n, x):
     p0, p1 = Ball(1), x
     for k in range(1, n):
-        p0, p1 = p1, ((2 * k + 1) * x * p1 - k * p0) * (1.0 / (k + 1))
+        p0, p1 = p1, ((2 * k + 1) * x * p1 - k * p0) / Ball(k + 1)
     return p0, p1     # P_{n-1}, P_n
 
 def gauss_nodes(n):
@@ -59,7 +59,7 @@ class Integrand:
         assert den.re()[0] > 0
         self.cond_ok = (self.w2 - eps).re()[0] > 0
         self.Aabs = Ball(9) * (Ball(1) + eps * eps) * (Ball(1) + eps * eps) / (PI * PI * 4 * den)
-        self.pref = bsqrt(real_part(self.Aabs)) * (1.0 / 3)
+        self.pref = bsqrt(real_part(self.Aabs)) / Ball(3)
         self.kap = Ball(kap)
 
     def w_float(self, x):

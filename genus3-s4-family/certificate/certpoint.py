@@ -24,12 +24,12 @@ from ode import ident
 import g3delaunay as G
 
 def d1_record(t):
-    for f in sorted(glob.glob(os.path.join(P6, 'final*/*'))):
+    for f in sorted(glob.glob(os.path.join(P6, 'final*/*')) + glob.glob(os.path.join(P6, 'small/*.jsonl'))):
         try:
             for l in open(f):
                 if l.startswith('{'):
                     r = json.loads(l)
-                    if r.get('t') == t and r.get('n', 2) == 2 and isinstance(r.get('d1'), list) and (r.get('ok') or r.get('hp_ok')):
+                    if r.get('t') == t and r.get('n', 2) == 2 and isinstance(r.get('d1'), list) and (r.get('ok') is True or (r.get('hp_ok') and r.get('cert_ok'))):   # uniformization certified
                         lo, hi = Dec(r['d1'][0]), Dec(r['d1'][1]); return lo, hi, f
         except Exception: pass
     raise KeyError(t)
